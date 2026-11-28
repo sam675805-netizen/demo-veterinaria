@@ -85,7 +85,9 @@ label{display:block;font-size:11px;margin:10px 0 3px;color:var(--mu);font-weight
 
 .card.st{padding:12px;border:1px solid;box-shadow:none}.card.st .muted{color:inherit;font-weight:600}.card.st .kpi{font-size:21px}.card.st.b .kpi{color:#1e40af}.card.st.g .kpi{color:#065f46}.card.st.a .kpi{color:#92400e}.card:has(>table.keep){overflow-x:auto}
 @media(max-width:600px){.membrete{flex-wrap:wrap}.membrete .ct{margin-left:0;flex:1 1 60%;text-align:left;word-break:break-all}.membrete .qr{margin-left:auto}}
-</style></head><body>
+</style><meta name="theme-color" content="#0b6ea4">
+<style id="v2-acc">:focus-visible{outline:2px solid #0b6ea4;outline-offset:2px}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+</head><body>
 <div id="vol" hidden></div><header><div id="logo">+</div><div id="brand"><span id="ttl"></span><span id="sub"></span></div><div id="contact"></div><button class="hb" id="srch" title="Buscar">&#128269;</button><button class="hb" id="theme" title="Modo oscuro">&#9680;</button><button class="hb" id="bell" title="Alertas"></button></header><div id="navw"><nav id="nav"></nav></div><main id="view"></main><button id="fab" title="Acciones rápidas">+</button><div id="sheet"><div id="sbox"></div></div><div id="modal"><div id="mbox"></div></div><div id="print"></div><datalist id="dl_estudios"></datalist>
 <script>const CONSENT={id:"consent",label:"Acepta recibir comunicaciones por WhatsApp (consentimiento)",t:"check"};
 const FDI_OK=/^(1[1-8]|2[1-8]|3[1-8]|4[1-8]|5[1-5]|6[1-5]|7[1-5]|8[1-5])$/;
@@ -1593,4 +1595,67 @@ const help=vAyuda;vAyuda=function(el){help(el);const d=document.createElement('d
 (function(){const old=vAyuda;vAyuda=function(el){old(el);const d=document.createElement('div');d.className='card';d.id='optional_charge_payments_read_help';d.innerHTML='<h3>Cobros con pagos ausentes [BP]</h3><p>El Panel, el formulario de cobro y el recibo leen un campo pagos ausente como lista vacía solo durante la lectura. El respaldo sigue admitiendo la ausencia; no rellena el cargo ni la base. Restaurar desde Panel y abrir o cerrar el formulario ya no rompe por esa ausencia. No cambia validación, dinero, pagos ni cálculos.</p><p>[POR VERIFICAR] La preparación del recibo se prueba sin abrir impresión. Esta revisión no concilia dinero real. Conserva el respaldo original y revisa tus cuentas. No migra ni corrige registros históricos.</p>';el.prepend(d)}})();</script><script>/* BP: mediciones ausentes leídas localmente al preparar nota. */
 (function(){const old=vAyuda;vAyuda=function(el){old(el);const d=document.createElement('div');d.className='card';d.id='optional_measurements_print_help';d.innerHTML='<h3>Consulta con mediciones ausentes [BP]</h3><p>Preparar el documento de consulta lee las mediciones ausentes como objeto vacío solo durante la lectura. No rellena la consulta ni la base; el respaldo sigue admitiendo la ausencia. Los signos ausentes se omiten según la plantilla existente. No cambia signos, valores, reglas clínicas, otros campos ni validación.</p><p>[POR VERIFICAR] La preparación se prueba con datos sintéticos sin abrir impresión ni guardar consulta. No valida seguridad clínica ni impresión física. Conserva el respaldo original y revisa el documento con el profesional responsable.</p>';el.prepend(d)}})();</script><script>/* BP: citas sin hora ordenadas localmente sin completar. */
 (function(){const old=vAyuda;vAyuda=function(el){old(el);const d=document.createElement('div');d.className='card';d.id='missing_appointment_time_sort_help';d.innerHTML='<h3>Citas sin hora en listados [BP]</h3><p>El Panel, la Agenda y la consulta «hoy» del asistente leen una hora ausente, nula o vacía como vacía solo al ordenar la lista. No completan la hora ni cambian la cita, la base, la validación ni la disponibilidad; el respaldo sigue admitiendo la ausencia y la cita se muestra como antes. Las citas con hora HH:MM conservan su orden.</p><p>[POR VERIFICAR] Las respuestas del asistente se prueban sin enviar mensajes externos. Esta revisión no valida horarios reales ni corrige registros históricos. Conserva el respaldo original y revisa las citas sin hora.</p>';el.prepend(d)}})();</script><script>/* BP: fechas ausentes en lectores de historial, sin completar. */
-(function(){const old=vAyuda;vAyuda=function(el){old(el);const d=document.createElement('div');d.className='card';d.id='missing_history_date_sort_help';d.innerHTML='<h3>Fechas ausentes en el historial [BP]</h3><p>El Expediente y el historial para imprimir leen una fecha ausente, nula o vacía como vacía solo al ordenar consultas. El historial hace lo mismo con estudios y, en Veterinaria, registros adicionales. No completan fechas ni cambian registros, base, validación o plantilla. Las fechas textuales presentes conservan su orden.</p><p>[POR VERIFICAR] Conserva el respaldo original y revisa las fechas faltantes. Esta revisión no valida el contenido clínico ni corrige históricos. Las pruebas de impresión capturan el documento sin enviarlo a una impresora.</p>';el.prepend(d)}})();</script></body></html>
+(function(){const old=vAyuda;vAyuda=function(el){old(el);const d=document.createElement('div');d.className='card';d.id='missing_history_date_sort_help';d.innerHTML='<h3>Fechas ausentes en el historial [BP]</h3><p>El Expediente y el historial para imprimir leen una fecha ausente, nula o vacía como vacía solo al ordenar consultas. El historial hace lo mismo con estudios y, en Veterinaria, registros adicionales. No completan fechas ni cambian registros, base, validación o plantilla. Las fechas textuales presentes conservan su orden.</p><p>[POR VERIFICAR] Conserva el respaldo original y revisa las fechas faltantes. Esta revisión no valida el contenido clínico ni corrige históricos. Las pruebas de impresión capturan el documento sin enviarlo a una impresora.</p>';el.prepend(d)}})();</script>
+<style id="lw-css">
+#lw-fab{position:fixed;left:14px;bottom:14px;z-index:99999;background:#0b6ea4;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:700 13px/1.1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#lw-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;display:none}
+#lw-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,430px);max-height:88vh;overflow:auto;background:#ffffff;color:#1e293b;border:1px solid #e2e8f0;border-radius:14px;padding:18px;z-index:99999;display:none;font:14px/1.45 system-ui,sans-serif}
+#lw-modal h2{margin:0 0 4px;font-size:17px;color:#0b6ea4}
+#lw-modal .lw-sub{font-size:11px;color:#64748b;margin-bottom:12px}
+#lw-modal label{display:block;font-size:12px;color:#64748b;margin:10px 0 4px}
+#lw-modal input,#lw-modal select,#lw-modal textarea{width:100%;box-sizing:border-box;background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1;border-radius:8px;padding:9px;font-size:15px}
+#lw-modal .lw-btn{display:block;width:100%;margin-top:10px;background:#0b6ea4;color:#fff;border:0;border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer}
+#lw-list{list-style:none;margin:12px 0 0;padding:0}
+#lw-list li{border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
+#lw-list .lw-n{font-weight:700}
+#lw-list .lw-actions{margin-top:6px;display:flex;gap:6px}
+#lw-list .lw-actions a,#lw-list .lw-actions button{flex:1;text-align:center;font-size:12px;padding:6px;border-radius:8px;border:1px solid #0b6ea4;background:#fff;color:#0b6ea4;text-decoration:none;cursor:pointer}
+#lw-close{position:absolute;top:8px;right:12px;background:none;border:0;color:#64748b;font-size:20px;cursor:pointer}
+#lw-empty{font-size:13px;color:#64748b;margin-top:10px}
+</style>
+<button id="lw-fab" type="button" onclick="lwOpen()">Lista de espera</button>
+<div id="lw-overlay" onclick="lwClose()"></div>
+<div id="lw-modal" role="dialog" aria-label="Lista de espera de citas">
+<button id="lw-close" type="button" onclick="lwClose()" aria-label="Cerrar">×</button>
+<h2>Lista de espera de citas</h2>
+<div class="lw-sub">Modulo aditivo de demostracion · datos ficticios · se guarda solo en este dispositivo</div>
+<label for="lw-nom">Nombre del paciente</label>
+<input id="lw-nom" type="text" placeholder="Nombre y apellido">
+<label for="lw-tel">Telefono (WhatsApp, 10 digitos)</label>
+<input id="lw-tel" type="tel" inputmode="numeric" maxlength="10" placeholder="5512345678">
+<label for="lw-mot">Motivo</label>
+<input id="lw-mot" type="text" placeholder="Vacunacion / consulta">
+<label for="lw-dia">Dia preferido</label>
+<select id="lw-dia"><option>Cualquier dia</option><option>Lunes</option><option>Martes</option><option>Miercoles</option><option>Jueves</option><option>Viernes</option><option>Sabado</option></select>
+<button class="lw-btn" type="button" onclick="lwAdd()">Agregar a la lista</button>
+<ul id="lw-list"></ul>
+<div id="lw-empty"></div>
+</div>
+<script id="lw-js">
+var LWKEY='lw-lista-veterinaria';
+function lwAll(){try{return JSON.parse(localStorage.getItem(LWKEY)||'[]')}catch(e){return[]}}
+function lwSave(a){localStorage.setItem(LWKEY,JSON.stringify(a))}
+function lwOpen(){document.getElementById('lw-overlay').style.display='block';document.getElementById('lw-modal').style.display='block';lwDraw()}
+function lwClose(){document.getElementById('lw-overlay').style.display='none';document.getElementById('lw-modal').style.display='none'}
+function lwAdd(){var n=document.getElementById('lw-nom').value.trim(),t=document.getElementById('lw-tel').value.replace(/\D/g,''),m=document.getElementById('lw-mot').value.trim(),d=document.getElementById('lw-dia').value;
+if(!n){alert('Escribe el nombre del paciente');return}
+var a=lwAll();a.push({n:n,t:t,m:m,d:d,f:new Date().toISOString()});lwSave(a);
+document.getElementById('lw-nom').value='';document.getElementById('lw-tel').value='';document.getElementById('lw-mot').value='';lwDraw()}
+function lwDel(i){var a=lwAll();a.splice(i,1);lwSave(a);lwDraw()}
+function lwDraw(){var a=lwAll(),ul=document.getElementById('lw-list'),em=document.getElementById('lw-empty');ul.innerHTML='';
+em.textContent=a.length?('En espera: '+a.length):'Sin pacientes en espera';
+for(var i=0;i<a.length;i++){(function(p,idx){var li=document.createElement('li');
+var tel=p.t?(' · Tel: '+p.t):'';
+li.innerHTML='<div class="lw-n"></div><div>'+(p.m||'')+' · '+(p.d||'')+tel+'</div>';
+li.querySelector('.lw-n').textContent=(idx+1)+'. '+p.n;
+var ac=document.createElement('div');ac.className='lw-actions';
+if(p.t){var w=document.createElement('a');w.target='_blank';w.rel='noopener';
+w.href='https://wa.me/52'+p.t+'?text='+encodeURIComponent('Hola '+p.n+', se libero un espacio para su cita ('+(p.m||'consulta')+'). ¿Le agendamos?');
+w.textContent='Avisar por WhatsApp';ac.appendChild(w)}
+var b=document.createElement('button');b.type='button';b.textContent='Atendido / quitar';b.onclick=function(){lwDel(idx)};ac.appendChild(b);
+li.appendChild(ac);ul.appendChild(li)})(a[i],i)}}
+if(location.hash==='#lw-test'){window.addEventListener('load',function(){lwSave([{n:'Maria Lopez (ficticio)',t:'5512345678',m:'Vacunacion / consulta',d:'Viernes',f:new Date().toISOString()}]);lwOpen()})}
+</script>
+
+<div id="demo-v2-tag" style="position:fixed;left:14px;bottom:58px;z-index:99999;background:#0b6ea4;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35)">DEMO v2 · datos ficticios</div>
+</body></html>
