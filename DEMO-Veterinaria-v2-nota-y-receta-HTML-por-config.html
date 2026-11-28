@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEMO</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#1b2733}
+header{background:var(--c,#14532d);color:#fff;padding:12px 20px}header small{opacity:.8}
+nav{display:flex;gap:6px;padding:10px 20px;background:#fff;border-bottom:1px solid #d5dbe1}
+nav button,.btn{background:#e8edf1;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:14px}
+nav button.on,.btn.p{background:var(--c,#14532d);color:#fff}
+main{padding:20px;max-width:960px;margin:auto}
+.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
+label{display:block;font-size:13px;margin:8px 0 3px}input,select,textarea{width:100%;box-sizing:border-box;padding:7px;border:1px solid #b8c2cc;border-radius:5px;font-size:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.err{color:#b91c1c;font-size:13px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #dde3e8;padding:6px 8px;text-align:left}th{background:#eef2f5}
+.H,.L{color:#b91c1c;font-weight:bold}.N{color:#166534}
+.warn{background:#fff7e0;border:1px solid #e6c65c;padding:8px;border-radius:6px;font-size:13px}
+#rep{background:#fff;padding:24px;border:1px solid #ccd}
+#rep h2{margin:0}#rep .meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin:12px 0;font-size:14px}
+.hide{display:none}
+@page{size:letter;margin:14mm}
+@media print{body{background:#fff}header,nav,.noprint{display:none!important}main{padding:0;max-width:none}#rep{border:0;padding:0}.card{box-shadow:none;padding:0}}
+</style></head><body>
+<header><b id="ttl"></b><br><small>DEMO - datos ficticios. Los datos se guardan solo en este navegador (localStorage).</small></header>
+<nav class="noprint"><button data-t="cap" class="on">Captura</button><button data-t="reg">Registros</button><button data-t="inf">Informe</button><button data-t="aj">Datos y respaldo</button></nav>
+<main>
+<section id="cap"><div class="card"><div class="g" id="form"></div><div id="errs"></div>
+<h3>Mediciones</h3><div class="g" id="meds"></div><p><button class="btn p" id="guardar">Guardar registro</button> <button class="btn" id="limpiar">Limpiar</button></p></div></section>
+<section id="reg" class="hide"><div class="card"><table id="tabla"></table></div></section>
+<section id="inf" class="hide"><p class="noprint"><select id="selInf" style="width:auto"></select> <button class="btn p" onclick="window.print()">Imprimir / guardar PDF</button></p><div id="rep"></div></section>
+<section id="aj" class="hide"><div class="card">
+<p class="warn">Aviso: no uses datos reales de pacientes en esta demo. Con datos reales aplica el aviso de privacidad y consentimiento (LFPDPPP vigente) y revision del responsable sanitario. [VERIFICAR]</p>
+<p><button class="btn" id="ej">Cargar ejemplos ficticios</button> <button class="btn" id="expJ">Exportar JSON</button> <button class="btn" id="expC">Exportar CSV</button> <button class="btn" id="borrar">Borrar todo</button></p>
+<label>Importar JSON</label><input type="file" id="imp" accept=".json"></div></section>
+</main>
+<script>
+window.CONFIG = {
+ "vertical": "Veterinaria",
+ "color": "#7a3e00",
+ "storageKey": "demo_veterinaria_v1",
+ "tituloInforme": "Nota clinica veterinaria y receta",
+ "rolResp": "MVZ",
+ "colMed": "Signo",
+ "folioPrefix": "VET",
+ "refKey": "especie",
+ "negocio": {
+  "nombre": "[Nombre de la clinica veterinaria]",
+  "domicilio": "[Domicilio]",
+  "responsable": "[Nombre del MVZ]",
+  "cedula": "[Cedula profesional]"
+ },
+ "campos": [
+  {
+   "id": "paciente",
+   "label": "Mascota (ficticia)",
+   "tipo": "text",
+   "req": true
+  },
+  {
+   "id": "especie",
+   "label": "Especie",
+   "tipo": "select",
+   "op": [
+    "Perro",
+    "Gato"
+   ],
+   "req": true
+  },
+  {
+   "id": "raza",
+   "label": "Raza",
+   "tipo": "text"
+  },
+  {
+   "id": "nacimiento",
+   "label": "Fecha de nacimiento aproximada",
+   "tipo": "date",
+   "req": true,
+   "noFuturo": true
+  },
+  {
+   "id": "duenio",
+   "label": "Duenio (ficticio)",
+   "tipo": "text",
+   "req": true
+  },
+  {
+   "id": "telefono",
+   "label": "Telefono del duenio",
+   "tipo": "text"
+  },
+  {
+   "id": "fecha",
+   "label": "Fecha de consulta",
+   "tipo": "date",
+   "req": true,
+   "noFuturo": true
+  },
+  {
+   "id": "alergias",
+   "label": "Alergias o reacciones previas (Niega si no hay)",
+   "tipo": "text",
+   "req": true
+  },
+  {
+   "id": "grupo",
+   "label": "Grupo del Acuerdo SAGARPA 2004 del medicamento (I cuantificada / II simple / III libre; vacio si no hay receta)",
+   "tipo": "select",
+   "op": [
+    "I",
+    "II",
+    "III"
+   ]
+  },
+  {
+   "id": "cantidad_letra",
+   "label": "Cantidad total en letra (obligatoria si Grupo I)",
+   "tipo": "text"
+  },
+  {
+   "id": "motivo",
+   "label": "S - Motivo y anamnesis (con el duenio)",
+   "tipo": "textarea"
+  },
+  {
+   "id": "objetivo",
+   "label": "O - Exploracion",
+   "tipo": "textarea"
+  },
+  {
+   "id": "analisis",
+   "label": "A - Diagnostico",
+   "tipo": "textarea"
+  },
+  {
+   "id": "plan",
+   "label": "P - Plan, vacunas y desparasitacion, proxima cita",
+   "tipo": "textarea"
+  },
+  {
+   "id": "receta",
+   "label": "Receta (una linea por producto: nombre - dosis por kg - cada cuantas horas - dias)",
+   "tipo": "textarea"
+  }
+ ],
+ "mediciones": [
+  {
+   "id": "peso",
+   "label": "Peso",
+   "unidad": "kg",
+   "min": 0.1,
+   "max": 100,
+   "ref": {
+    "todos": [
+     0.1,
+     100
+    ]
+   }
+  },
+  {
+   "id": "temp",
+   "label": "Temperatura",
+   "unidad": "C",
+   "min": 30,
+   "max": 45,
+   "ref": {
+    "Perro": [
+     37.5,
+     39.2
+    ],
+    "Gato": [
+     38.0,
+     39.2
+    ]
+   }
+  },
+  {
+   "id": "fc",
+   "label": "Frecuencia cardiaca",
+   "unidad": "lpm",
+   "min": 30,
+   "max": 300,
+   "ref": {
+    "Perro": [
+     60,
+     140
+    ],
+    "Gato": [
+     140,
+     220
+    ]
+   }
+  },
+  {
+   "id": "fr",
+   "label": "Frecuencia respiratoria",
+   "unidad": "rpm",
+   "min": 5,
+   "max": 120,
+   "ref": {
+    "Perro": [
+     10,
+     30
+    ],
+    "Gato": [
+     20,
+     30
+    ]
+   }
+  }
+ ],
+ "leyendaInforme": "DEMO: la receta NO tiene validez. La clasificacion por grupos I, II y III sale del Acuerdo de medicamentos veterinarios (DOF 12/07/2004, REQ para clasificar); el resto es buena practica y lo valida el MVZ. Rangos fisiologicos ilustrativos (BP, POR VERIFICAR con el MVZ). El aviso de funcionamiento se confirma en SENASICA [POR CONFIRMAR]. DEMO con datos ficticios. Rangos ilustrativos, no diagnostico. No usar datos reales sin aviso de privacidad y consentimiento (LFPDPPP 2025, POR VERIFICAR con el responsable).",
+ "ejemplos": [
+  {
+   "paciente": "Firulais Ejemplo",
+   "especie": "Perro",
+   "raza": "Criollo",
+   "nacimiento": "2020-06-10",
+   "duenio": "Duenio Demo Uno",
+   "telefono": "[Telefono]",
+   "fecha": "2026-10-03",
+   "alergias": "Niega",
+   "grupo": "",
+   "cantidad_letra": "",
+   "motivo": "Revision anual y vacuna.",
+   "objetivo": "Sin hallazgos.",
+   "analisis": "Sano (ficticio).",
+   "plan": "Vacuna anual. Desparasitar en 3 meses.",
+   "receta": "",
+   "m": {
+    "peso": 18.5,
+    "temp": 38.4,
+    "fc": 95,
+    "fr": 22
+   }
+  },
+  {
+   "paciente": "Michi Ejemplo",
+   "especie": "Gato",
+   "raza": "Domestico",
+   "nacimiento": "2018-02-01",
+   "duenio": "Duenio Demo Dos",
+   "telefono": "[Telefono]",
+   "fecha": "2026-10-03",
+   "alergias": "Niega",
+   "grupo": "II",
+   "cantidad_letra": "",
+   "motivo": "Vomito 2 dias.",
+   "objetivo": "Deshidratacion leve.",
+   "analisis": "Gastritis (ejemplo ficticio).",
+   "plan": "Dieta blanda. Control en 3 dias.",
+   "receta": "Antiemetico DEMO - 1 mg/kg - cada 12 horas - 3 dias",
+   "m": {
+    "peso": 4.2,
+    "temp": 39.6,
+    "fc": 190,
+    "fr": 28
+   }
+  }
+ ],
+  reglas: [function (r) { return r.receta && !r.analisis ? "Una receta requiere analisis/diagnostico en la nota." : ""; },
+ function (r) { return r.fecha && r.nacimiento && r.fecha < r.nacimiento ? "La fecha de consulta es anterior al nacimiento." : ""; },
+ function (r) { return r.receta && !r.grupo ? "Indica el grupo (I, II o III) del Acuerdo para el medicamento recetado." : ""; },
+ function (r) { return r.grupo==="I" && !r.cantidad_letra ? "Grupo I: la cantidad total en letra es obligatoria en la receta." : ""; },
+ function (r) { return r.grupo && !r.receta ? "Hay grupo de medicamento pero no hay receta capturada." : ""; },
+ function (r) { if (!r.receta) return ""; var bad = r.receta.split("\n").map(function (l) { return l.trim(); }).filter(Boolean).filter(function (l) { return l.split("-").length < 4; }); return bad.length ? "Receta: " + bad.length + " linea(s) sin el formato nombre - dosis - frecuencia - dias." : ""; }]
+};
+
+</script>
+<script>
+const C=window.CONFIG,$=s=>document.querySelector(s);
+const load=()=>JSON.parse(localStorage.getItem(C.storageKey)||"[]"),save=d=>localStorage.setItem(C.storageKey,JSON.stringify(d));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hoy=()=>new Date().toISOString().slice(0,10);
+const refDe=(m,r)=>m.ref[r[C.refKey||"sexo"]]||m.ref.todos||null;
+function flag(m,r,v){const rf=refDe(m,r);if(!rf||v===""||v==null)return"";return v<rf[0]?"L":v>rf[1]?"H":"N"}
+function folio(d){return C.folioPrefix+"-"+String(d.length+1).padStart(4,"0")}
+$("#ttl").textContent=C.vertical+" - captura e informe";document.title=C.vertical+" DEMO";document.documentElement.style.setProperty("--c",C.color);
+$("#form").innerHTML=C.campos.map(f=>`<div><label>${esc(f.label)}${f.req?" *":""}</label>`+
+ (f.tipo=="select"?`<select id="f_${f.id}"><option value=""></option>${f.op.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:
+  f.tipo=="textarea"?`<textarea id="f_${f.id}"></textarea>`:`<input id="f_${f.id}" type="${f.tipo}" ${f.min!=null?`min="${f.min}"`:""} ${f.max!=null?`max="${f.max}"`:""} step="any">`)+`</div>`).join("");
+$("#meds").innerHTML=C.mediciones.map(m=>`<div><label>${esc(m.label)} (${esc(m.unidad)})</label><input id="m_${m.id}" type="number" step="any"></div>`).join("");
+function leer(){const r={};C.campos.forEach(f=>{let v=$("#f_"+f.id).value;r[f.id]=f.tipo=="number"&&v!==""?Number(v):v});r.m={};C.mediciones.forEach(m=>{const v=$("#m_"+m.id).value;r.m[m.id]=v===""?"":Number(v)});return r}
+function validar(r){const e=[];
+ C.campos.forEach(f=>{const v=r[f.id];if(f.req&&(v===""||v==null))e.push(f.label+" es obligatorio.");
+  if(f.tipo=="number"&&v!==""){if(f.min!=null&&v<f.min||f.max!=null&&v>f.max)e.push(f.label+" fuera de rango ("+f.min+" a "+f.max+").")}
+  if(f.noFuturo&&v&&v>hoy())e.push(f.label+" no puede ser futura.")});
+ let alguna=false;C.mediciones.forEach(m=>{const v=r.m[m.id];if(v!==""){alguna=true;if(v<m.min||v>m.max)e.push(m.label+" fuera de rango plausible ("+m.min+" a "+m.max+").")}});
+ if(!alguna)e.push("Captura al menos una medicion.");
+ C.reglas.forEach(f=>{const x=f(r);if(x)e.push(x)});return e}
+$("#guardar").onclick=()=>{const r=leer(),e=validar(r);$("#errs").innerHTML=e.map(x=>`<div class="err">${esc(x)}</div>`).join("");if(e.length)return;
+ const d=load();r.folio=folio(d);r.creado=new Date().toISOString();d.push(r);save(d);limpiar();pintar();alert("Guardado: "+r.folio)};
+function limpiar(){document.querySelectorAll("#cap input,#cap select,#cap textarea").forEach(x=>x.value="");$("#errs").innerHTML=""}
+$("#limpiar").onclick=limpiar;
+function pintar(){const d=load();
+ $("#tabla").innerHTML="<tr><th>Folio</th><th>"+esc(C.campos[0].label)+"</th><th>Fecha</th><th>Alertas</th><th></th></tr>"+d.map((r,i)=>{const al=C.mediciones.filter(m=>["H","L"].includes(flag(m,r,r.m[m.id]))).map(m=>m.label).join(", ");return`<tr><td>${esc(r.folio)}</td><td>${esc(r[C.campos[0].id])}</td><td>${esc(r.fecha||"")}</td><td class="${al?"H":"N"}">${esc(al||"Sin alertas")}</td><td><a href="#" onclick="ver(${i});return false">Informe</a></td></tr>`}).join("")||"<tr><td>Sin registros. Ve a Datos y respaldo > Cargar ejemplos.</td></tr>";
+ $("#selInf").innerHTML=d.map((r,i)=>`<option value="${i}">${esc(r.folio)} - ${esc(r[C.campos[0].id])}</option>`).join("");$("#selInf").onchange=()=>informe(+$("#selInf").value);if(d.length)informe(+($("#selInf").value||0));else $("#rep").innerHTML="<p>No hay registros.</p>"}
+function informe(i){const r=load()[i];if(!r)return;const n=C.negocio;
+ $("#rep").innerHTML=`<h2>${esc(n.nombre)}</h2><div>${esc(n.domicilio)}</div><hr><h3>${esc(C.tituloInforme||"Informe de resultados")} - ${esc(r.folio)}</h3>
+ <div class="meta">${C.campos.filter(f=>f.tipo!="textarea").map(f=>`<div><b>${esc(f.label)}:</b> ${esc(r[f.id])}</div>`).join("")}</div>
+ <table><tr><th>${esc(C.colMed||"Estudio")}</th><th>Resultado</th><th>Unidad</th><th>Referencia</th><th>Marca</th></tr>${C.mediciones.filter(m=>r.m[m.id]!=="").map(m=>{const rf=refDe(m,r),f=flag(m,r,r.m[m.id]);return`<tr><td>${esc(m.label)}</td><td class="${f}">${esc(r.m[m.id])}</td><td>${esc(m.unidad)}</td><td>${rf?rf[0]+" - "+rf[1]:"-"}</td><td class="${f}">${f=="H"?"ALTO":f=="L"?"BAJO":"Normal"}</td></tr>`}).join("")}</table>
+ ${C.campos.filter(f=>f.tipo=="textarea"&&r[f.id]).map(f=>`<h4 style="margin:12px 0 2px">${esc(f.label)}</h4><div style="white-space:pre-wrap;font-size:13px">${esc(r[f.id])}</div>`).join("")}<p style="margin-top:40px">${esc(C.rolResp||"Responsable sanitario")}: ${esc(n.responsable)} - Cedula: ${esc(n.cedula)}<br>Firma: ____________________</p>
+ <p style="font-size:12px;color:#555">${esc(C.leyendaInforme)}</p>`}
+window.ver=i=>{tab("inf");$("#selInf").value=i;informe(i)};
+function tab(t){document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide",s.id!=t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t==t))}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab(b.dataset.t);pintar()});
+$("#ej").onclick=()=>{const d=load();C.ejemplos.forEach(x=>{const r=Object.assign({},x);r.folio=folio(d);r.creado=new Date().toISOString();d.push(r)});save(d);pintar();alert("Ejemplos cargados")};
+$("#borrar").onclick=()=>{if(confirm("Borrar todos los registros de este navegador?")){save([]);pintar()}};
+function descarga(n,t,m){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
+$("#expJ").onclick=()=>descarga(C.storageKey+".json",JSON.stringify(load(),null,1),"application/json");
+$("#expC").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',h=["folio",...C.campos.map(f=>f.id),...C.mediciones.map(m=>m.id)];descarga(C.storageKey+".csv",[h.join(",")].concat(load().map(r=>[r.folio,...C.campos.map(f=>r[f.id]),...C.mediciones.map(m=>r.m[m.id])].map(q).join(","))).join("\n"),"text/csv")};
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const x=JSON.parse(rd.result);if(!Array.isArray(x))throw 0;save(x);pintar();alert("Importado")}catch(_){alert("Archivo no valido")}};rd.readAsText(f)};
+pintar();
+if(location.hash=="#demo"){window.alert=function(){};if(!load().length)$("#ej").onclick();tab("inf");informe(0)}
+</script></body></html>
